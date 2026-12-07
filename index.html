@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Multiplicação: 20 problemas para o 4º ano</title>
+<title>Tabuada: 20 problemas para o 4º ano</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✖️</text></svg>">
 <style>
 :root{--bg:#fdf8ee;--card:#fff;--ink:#23304a;--mute:#5d6a85;--line:#d9d2c0;--accent:#2f5bd8;--ok:#1f8a4c;--okbg:#e3f5ea;--no:#c0392b;--nobg:#fbe6e3;--tag:#f3e9c9}
@@ -38,8 +38,8 @@ button:disabled{cursor:default}
 </head>
 <body>
 <main>
-<h1>Multiplicação: 20 problemas</h1>
-<p class="sub">Leia com atenção. Em cada questão, marque a alternativa certa ou digite a resposta.</p>
+<h1>Tabuada: 20 problemas</h1>
+<p class="sub">Problemas fáceis da tabuada. Em cada questão, marque a alternativa certa ou digite a resposta.</p>
 <div class="bar"><span id="sc">0 / 20</span><div class="prog"><i id="pg"></i></div></div>
 <div id="list"></div>
 <div class="end">
@@ -51,26 +51,26 @@ button:disabled{cursor:default}
 <script>
 // tipo: d = digitar resposta, m = marcar alternativa
 var Q=[
-["Conta direta","Uma caixa tem 12 lápis. Quantos lápis há em 4 caixas?",48,"d"],
-["Conta direta","Maria comprou 3 pacotes com 15 figurinhas cada um. Quantas figurinhas ela comprou?",45,"d"],
-["Fileiras","Em uma sala há 6 fileiras com 8 carteiras em cada uma. Quantas carteiras há na sala?",48,"m",[42,48,14,56]],
-["Número que não aparece","Qual número multiplicado por 4 dá 36?",9,"d"],
-["Dobro e triplo","Pedro tem 7 figurinhas. Ana tem o triplo da quantidade de Pedro. Quantas figurinhas Ana tem?",21,"d"],
-["Dinheiro","Uma camiseta custa R$ 25. Quantos reais custam 4 camisetas iguais a essa?",100,"m",[29,75,100,125]],
-["Conta direta","Cada pacote de suco traz 6 caixinhas. Para uma festa, a escola comprou 9 pacotes. Quantas caixinhas de suco foram compradas?",54,"d"],
-["Possibilidades","Léo tem 4 camisetas e 3 bermudas diferentes. Quantas combinações de roupa ele pode formar usando uma camiseta e uma bermuda?",12,"m",[7,12,24,1]],
-["Interpretação","Um ônibus faz 5 viagens por dia e leva 32 passageiros em cada viagem. Quantos passageiros ele leva em um dia, se estiver sempre cheio?",160,"d"],
-["Número que não aparece","Qual número multiplicado por 7 dá 56?",8,"d"],
-["Tempo","Uma semana tem 7 dias. Quantos dias há em 12 semanas?",84,"m",[74,84,19,94]],
-["Dobro e triplo","Qual é o dobro de 35?",70,"d"],
-["Interpretação","Um álbum tem 24 páginas e em cada página cabem 5 fotos. Quantas fotos cabem no álbum todo?",120,"m",[29,100,120,140]],
-["Conta direta","Uma pizza tem 8 fatias. Quantas fatias há em 6 pizzas?",48,"m",[14,42,48,56]],
-["Interpretação","Pedro lê 12 páginas de um livro por dia. Quantas páginas ele lê em 5 dias?",60,"d"],
-["Possibilidades","Gabriela tem 2 saias e 5 blusas diferentes. Quantos looks ela pode montar com uma saia e uma blusa?",10,"m",[7,10,25,3]],
-["Número que não aparece","9 vezes um número é igual a 81. Qual é esse número?",9,"m",[8,9,10,72]],
-["Interpretação","Cada mesa tem 4 pernas. Quantas pernas há em 15 mesas?",60,"m",[19,45,60,64]],
-["Conta direta","Uma cartela tem 12 ovos. Quantos ovos há em 8 cartelas?",96,"d"],
-["Várias etapas","Uma bola de sorvete custa R$ 3. Cada uma de 7 crianças comprou 2 bolas. Quantos reais foram gastos ao todo?",42,"d"]
+["Tabuada do 4","Ana tem 3 caixas com 4 bombons em cada uma. Quantos bombons ela tem?",12,"d"],
+["Tabuada do 5","Cada cesta tem 5 maçãs. Quantas maçãs há em 6 cestas?",30,"m",[25,30,35,11]],
+["Tabuada do 4","Um carro tem 4 rodas. Quantas rodas têm 7 carros?",28,"d"],
+["Tabuada do 8","Uma aranha tem 8 patas. Quantas patas têm 3 aranhas?",24,"m",[11,21,24,32]],
+["Tabuada do 9","Pedro comprou 9 pacotes com 2 balas em cada um. Quantas balas ele comprou?",18,"d"],
+["Tabuada do 5","Uma mão tem 5 dedos. Quantos dedos têm 8 mãos?",40,"m",[13,35,40,45]],
+["Tabuada do 7","Em um jogo, cada acerto vale 7 pontos. Quantos pontos faz quem acerta 6 vezes?",42,"d"],
+["Tabuada do 7","Uma semana tem 7 dias. Quantos dias há em 5 semanas?",35,"m",[12,30,35,42]],
+["Tabuada do 4","Em uma sala há 4 fileiras com 9 alunos em cada uma. Quantos alunos há na sala?",36,"d"],
+["Número que não aparece","Qual número multiplicado por 3 dá 27?",9,"m",[7,8,9,10]],
+["Tabuada do 6","Uma caixa tem 6 ovos. Quantos ovos há em 8 caixas?",48,"d"],
+["Dobro","Qual é o dobro de 8?",16,"d"],
+["Triplo","Qual é o triplo de 6?",18,"m",[9,12,18,24]],
+["Tabuada do 4","Cada mesa tem 4 cadeiras. Quantas cadeiras há em 8 mesas?",32,"m",[12,28,32,36]],
+["Tabuada do 8","Uma pizza tem 8 fatias. Quantas fatias há em 7 pizzas?",56,"d"],
+["Número que não aparece","Qual número multiplicado por 6 dá 48?",8,"d"],
+["Tabuada do 9","Cada ingresso custa R$ 9. Quantos reais custam 3 ingressos?",27,"m",[18,27,12,36]],
+["Tabuada do 2","Uma bicicleta tem 2 rodas. Quantas rodas têm 10 bicicletas?",20,"d"],
+["Tabuada do 9","Em um jardim há 9 fileiras com 9 flores em cada uma. Quantas flores há no jardim?",81,"m",[72,81,18,90]],
+["Tabuada do 7","Sete amigos têm 7 figurinhas cada um. Quantas figurinhas eles têm juntos?",49,"d"]
 ];
 var NOME={d:"Digite a resposta",m:"Marque a resposta"};
 var list=document.getElementById("list"),done={},hits=0;
