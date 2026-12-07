@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multiplicação: 20 problemas para o 4º ano</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>✖️</text></svg>">
+<style>
+:root{--bg:#fdf8ee;--card:#fff;--ink:#23304a;--mute:#5d6a85;--line:#d9d2c0;--accent:#2f5bd8;--ok:#1f8a4c;--okbg:#e3f5ea;--no:#c0392b;--nobg:#fbe6e3;--tag:#f3e9c9}
+@media (prefers-color-scheme:dark){:root{--bg:#172033;--card:#1f2a42;--ink:#eef1f8;--mute:#a3aec7;--line:#34415f;--accent:#8fb0ff;--ok:#6fdc9b;--okbg:#17382a;--no:#ff9a8c;--nobg:#42231f;--tag:#34415f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Trebuchet MS","Segoe UI",Verdana,sans-serif;line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.7rem,6vw,2.4rem);line-height:1.15;margin:8px 0 6px}
+.sub{color:var(--mute);margin:0 0 18px}
+.bar{position:sticky;top:0;background:var(--bg);padding:10px 0;border-bottom:2px solid var(--line);display:flex;gap:10px;align-items:center;z-index:5;font-weight:700}
+.prog{flex:1;height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.q{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin:14px 0}
+.q.ok{border-color:var(--ok);background:var(--okbg)}
+.q.no{border-color:var(--no);background:var(--nobg)}
+.tag{display:inline-block;background:var(--tag);border-radius:999px;padding:1px 10px;font-size:.8rem;margin:0 4px 6px 0}
+.q p{margin:0 0 10px;font-size:1.08rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+input[type=number]{font:inherit;font-size:1.1rem;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:110px}
+button{font:inherit;font-weight:700;padding:9px 16px;border:0;border-radius:8px;background:var(--accent);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#10192b}}
+button.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button.opt{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-width:72px;font-size:1.1rem}
+button.opt.bad{border-color:var(--no);text-decoration:line-through;opacity:.6}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.fb{margin-top:8px;font-weight:700;min-height:1.4em}
+.end{text-align:center;margin-top:24px}
+.res{font-size:1.3rem;font-weight:700;margin:12px 0}
+</style>
+</head>
+<body>
+<main>
+<h1>Multiplicação: 20 problemas</h1>
+<p class="sub">Leia com atenção. Em cada questão, marque a alternativa certa ou digite a resposta.</p>
+<div class="bar"><span id="sc">0 / 20</span><div class="prog"><i id="pg"></i></div></div>
+<div id="list"></div>
+<div class="end">
+<div class="res" id="res"></div>
+<button id="gab" class="alt">Ver gabarito</button>
+<button id="rst" class="alt">Recomeçar</button>
+</div>
+</main>
+<script>
+// tipo: d = digitar resposta, m = marcar alternativa
+var Q=[
+["Conta direta","Uma caixa tem 12 lápis. Quantos lápis há em 4 caixas?",48,"d"],
+["Conta direta","Maria comprou 3 pacotes com 15 figurinhas cada um. Quantas figurinhas ela comprou?",45,"d"],
+["Fileiras","Em uma sala há 6 fileiras com 8 carteiras em cada uma. Quantas carteiras há na sala?",48,"m",[42,48,14,56]],
+["Número que não aparece","Qual número multiplicado por 4 dá 36?",9,"d"],
+["Dobro e triplo","Pedro tem 7 figurinhas. Ana tem o triplo da quantidade de Pedro. Quantas figurinhas Ana tem?",21,"d"],
+["Dinheiro","Uma camiseta custa R$ 25. Quantos reais custam 4 camisetas iguais a essa?",100,"m",[29,75,100,125]],
+["Conta direta","Cada pacote de suco traz 6 caixinhas. Para uma festa, a escola comprou 9 pacotes. Quantas caixinhas de suco foram compradas?",54,"d"],
+["Possibilidades","Léo tem 4 camisetas e 3 bermudas diferentes. Quantas combinações de roupa ele pode formar usando uma camiseta e uma bermuda?",12,"m",[7,12,24,1]],
+["Interpretação","Um ônibus faz 5 viagens por dia e leva 32 passageiros em cada viagem. Quantos passageiros ele leva em um dia, se estiver sempre cheio?",160,"d"],
+["Número que não aparece","Qual número multiplicado por 7 dá 56?",8,"d"],
+["Tempo","Uma semana tem 7 dias. Quantos dias há em 12 semanas?",84,"m",[74,84,19,94]],
+["Dobro e triplo","Qual é o dobro de 35?",70,"d"],
+["Interpretação","Um álbum tem 24 páginas e em cada página cabem 5 fotos. Quantas fotos cabem no álbum todo?",120,"m",[29,100,120,140]],
+["Conta direta","Uma pizza tem 8 fatias. Quantas fatias há em 6 pizzas?",48,"m",[14,42,48,56]],
+["Interpretação","Pedro lê 12 páginas de um livro por dia. Quantas páginas ele lê em 5 dias?",60,"d"],
+["Possibilidades","Gabriela tem 2 saias e 5 blusas diferentes. Quantos looks ela pode montar com uma saia e uma blusa?",10,"m",[7,10,25,3]],
+["Número que não aparece","9 vezes um número é igual a 81. Qual é esse número?",9,"m",[8,9,10,72]],
+["Interpretação","Cada mesa tem 4 pernas. Quantas pernas há em 15 mesas?",60,"m",[19,45,60,64]],
+["Conta direta","Uma cartela tem 12 ovos. Quantos ovos há em 8 cartelas?",96,"d"],
+["Várias etapas","Uma bola de sorvete custa R$ 3. Cada uma de 7 crianças comprou 2 bolas. Quantos reais foram gastos ao todo?",42,"d"]
+];
+var NOME={d:"Digite a resposta",m:"Marque a resposta"};
+var list=document.getElementById("list"),done={},hits=0;
+function win(i,d,msg){done[i]=1;hits++;d.className="q ok";d.querySelector(".fb").textContent=msg;
+d.querySelectorAll("input,button").forEach(function(x){x.disabled=true});upd()}
+function lose(d,msg){d.className="q no";d.querySelector(".fb").textContent=msg}
+Q.forEach(function(q,i){
+var d=document.createElement("div");d.className="q";d.id="q"+i;
+var h='<span class="tag">'+(i+1)+'. '+q[0]+'</span><span class="tag">'+NOME[q[3]]+'</span><p>'+q[1]+'</p>';
+if(q[3]==="m"){h+='<div class="row" role="group" aria-label="Alternativas">'+q[4].map(function(o){return '<button class="opt" data-v="'+o+'">'+o+'</button>'}).join("")+'</div>'}
+else{h+='<div class="row"><input type="number" class="r" inputmode="numeric" aria-label="Resposta da questão '+(i+1)+'"><button class="go">Conferir</button></div>'}
+d.innerHTML=h+'<div class="fb" aria-live="polite"></div>';
+if(q[3]==="m"){d.querySelectorAll(".opt").forEach(function(b){b.onclick=function(){
+if(done[i])return;
+if(Number(b.dataset.v)===q[2])win(i,d,"Isso mesmo! Resposta: "+q[2]);
+else{b.classList.add("bad");b.disabled=true;lose(d,"Ainda não. Releia e escolha outra alternativa.")}}})}
+else{
+var go=d.querySelector(".go");
+var chk=function(){
+if(done[i])return;
+var r=d.querySelector(".r").value;if(r==="")return;
+if(Number(r)===q[2])win(i,d,"Isso mesmo! Resposta: "+q[2]);
+else lose(d,"Ainda não. Confira a conta e tente de novo.")};
+go.onclick=chk;
+d.querySelectorAll("input").forEach(function(x){x.onkeydown=function(e){if(e.key==="Enter")chk()}})}
+list.appendChild(d)});
+function upd(){
+document.getElementById("sc").textContent=hits+" / 20";
+document.getElementById("pg").style.width=(hits*5)+"%";
+document.getElementById("res").textContent=hits===20?"Parabéns! Você acertou as 20 questões!":""}
+document.getElementById("gab").onclick=function(){
+Q.forEach(function(q,i){if(done[i])return;
+document.querySelector("#q"+i+" .fb").textContent="Gabarito: "+q[2]})};
+document.getElementById("rst").onclick=function(){location.reload()};
+</script>
+</body>
+</html>
